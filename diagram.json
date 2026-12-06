@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Hayfa Chebbi80",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 48, "left": 14.44, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -27.3,
+      "left": -224.9,
+      "attrs": { "distance": "81" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 305.9, "left": -249.8, "attrs": {} },
+    { "type": "wokwi-ds18b20", "id": "temp1", "top": -58.73, "left": 167.28, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 3.95,
+      "left": 249.6,
+      "attrs": { "value": "4700000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "h0" ] ],
+    [ "esp:18", "ultrasonic1:ECHO", "green", [ "h38.4", "v134.4", "h-288", "v-9.6" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "h0" ] ],
+    [ "esp:GND.2", "pot1:GND", "black", [ "v0", "h48", "v336", "h-384" ] ],
+    [ "esp:34", "pot1:SIG", "green", [ "h-134.25", "v288", "h-96" ] ],
+    [ "esp:3V3", "pot1:VCC", "red", [ "h-115.05", "v316.8", "h-105.6" ] ],
+    [ "temp1:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "temp1:VCC", "esp:3V3", "red", [ "v48", "h-182.4", "v38.4" ] ],
+    [ "esp:4", "temp1:DQ", "green", [ "h0" ] ],
+    [ "r1:1", "temp1:DQ", "green", [ "v0", "h-67.2" ] ],
+    [ "r1:2", "temp1:VCC", "green", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "esp:5", "green", [ "v201.6", "h278", "v-96" ] ]
+  ],
+  "dependencies": {}
+}
